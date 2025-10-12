@@ -5,7 +5,7 @@
     box-sizing: border-box;
 }
 body{
-   background: linear-gradient(120deg, #3840709d, #354747);
+  background-color: #020f1d;
   display: flex;
   justify-content: center;
   align-items: flex-start;
