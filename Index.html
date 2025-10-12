@@ -7,14 +7,13 @@
     <link rel="stylesheet" href="Index.css">
 </head>
 <body>
-    <h1 class="h1">Weather App </h1>
 
 
     <div class="Card">
 
         <div class="search">
             <input type="text" placeholder="Enter city Name" spellcheck="false">
-            <button>
+            <button >
                <img src="Images/send.png" alt="">
             </button>
         </div>
@@ -59,52 +58,39 @@
          const weatherIcon = document.querySelector(".weather-icon");
 
 
-         async function checkWeather(city) {
-             const response = await fetch(apiUrl + city +  `&appid=${apiKey}`);
-             
-             console.log(data)
+async function checkWeather(city) {
+    const response = await fetch(`${apiUrl}${city}&appid=${apiKey}`);
 
+    if (!response.ok) {
+        document.querySelector(".error").style.display = "block";
+        document.querySelector(".weather").style.display = "none";
+        return;
+    }
 
-             if(response.status == 404){
-                document.querySelector(".error").style.display = "block";
-                document.querySelector(".weather").style.display = "none";
-             }
-             else{
+    const data = await response.json();
+    console.log(data);
 
-                var data = await response.json();
+    document.querySelector(".city").innerHTML = data.name;
+    document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°c";
+    document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+    document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
 
+    switch (data.weather[0].main) {
+        case "Clouds": weatherIcon.src = "Images/clouds.png"; break;
+        case "Rain": weatherIcon.src = "Images/rainy-day.png"; break;
+        case "Clear": weatherIcon.src = "Images/clear.png"; break;
+        case "Mist": weatherIcon.src = "Images/mist.png"; break;
+        case "Drizzle": weatherIcon.src = "Images/drizzle.png"; break;
+        default: weatherIcon.src = "Images/cloudy.png";
+    }
 
+    document.querySelector(".weather").style.display = "block";
+    document.querySelector(".error").style.display = "none";
+}
 
-             document.querySelector(".city").innerHTML = data.name;
-             document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°c" ;
-             document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
-             document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
-            
-               if(data.weather[0].main == "Clouds"){
-                weatherIcon.src = "Images/clouds.png";
-               }
-               else if(data.weather[0].main == "Rain"){
-                weatherIcon.src = "Images/rainy-day.png";
-               } 
-                else if(data.weather[0].main == "Clear"){
-                weatherIcon.src = "Images/clear.png";
-               }
-                else if(data.weather[0].main == "Mist"){
-                weatherIcon.src = "Images/mist.png";
-               }
-                else if(data.weather[0].main == "Drizzle"){
-                weatherIcon.src = "Images/drizzle.png";
-               }
-             
-
-               document.querySelector(".weather").style.display = "block";
-               document.querySelector(".error").style.display = "none";
-
-
-             }
              
              
-         }
+         
 
          searchBtn.addEventListener("click", () => {
   checkWeather(searchBox.value.trim());

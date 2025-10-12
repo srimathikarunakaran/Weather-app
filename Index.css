@@ -5,10 +5,11 @@
     box-sizing: border-box;
 }
 body{
-    background: linear-gradient(to right, rgb(90, 6, 116), rgb(5, 4, 85));
-    text-align: center;
-    margin-top: 40px;
-    color: #e6c4c4;
+   background: linear-gradient(120deg, #3840709d, #354747);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
 }
 
 .Card{
@@ -21,7 +22,15 @@ body{
     padding: 40px 35px;
     text-align: center;
     margin-top: 50px;
+    backdrop-filter: blur(10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s;
 
+
+}
+.Card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
 }
 
 
@@ -52,10 +61,27 @@ body{
     width: 50px;
     height: 50px;
     cursor: pointer;
+    transition: transform 0.2s ease-in-out, opacity 0.3s;
 }
 
 .search button img{
     width: 16px;
+}
+
+.search button:hover {
+  transform: scale(1.15);
+  opacity: 0.9;
+}
+
+.search button:active {
+  transform: scale(0.95);
+}
+
+/* Input Focus Glow */
+.search input:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+  transition: box-shadow 0.3s;
 }
 
 /* weather */
